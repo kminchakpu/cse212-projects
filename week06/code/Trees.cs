@@ -1,3 +1,4 @@
+
 public static class Trees
 {
     /// <summary>
@@ -49,5 +50,21 @@ public static class Trees
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
     {
         // TODO Start Problem 5
+
+        // Base case: Stop when there are no values to insert
+        if (first > last)
+            return;
+
+        // Find the middle index
+        int middle = first + (last - first) / 2;
+
+        // Insert the middle value into the BST
+        bst.Insert(sortedNumbers[middle]);
+
+        // Recursively insert values from the left half
+        InsertMiddle(sortedNumbers, first, middle - 1, bst);
+
+        // Recursively insert values from the right half
+        InsertMiddle(sortedNumbers, middle + 1, last, bst);
     }
 }
